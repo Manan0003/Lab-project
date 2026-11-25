@@ -3,28 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thapar University Dispensary Management System</title>
+  <title>Thapar Institute of Engineering and Technology - Dispensary System</title>
   <link rel="stylesheet" href="/css/style.css">
   <style>
     .hero-banner {
-      background: linear-gradient(135deg, #7a0c14 0%, #8b0000 50%, #4a0404 100%);
+      background: linear-gradient(135deg, rgba(60, 6, 12, 0.72) 0%, rgba(110, 10, 20, 0.62) 50%, rgba(15, 23, 42, 0.78) 100%),
+                  url('/images/thapar-campus.jpg') center center / cover no-repeat;
       color: white;
-      padding: 3rem 2rem;
+      padding: 5rem 3.5rem;
       border-radius: var(--radius);
       margin-bottom: 2.5rem;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-lg);
       position: relative;
       overflow: hidden;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
     .hero-banner::after {
       content: "";
       position: absolute;
-      top: -50px;
-      right: -50px;
-      width: 250px;
-      height: 250px;
-      background: rgba(255, 255, 255, 0.05);
+      top: -60px;
+      right: -60px;
+      width: 320px;
+      height: 320px;
+      background: rgba(255, 255, 255, 0.06);
       border-radius: 50%;
+    }
+    .brand-logo-img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 3px 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
     .portal-cards {
       display: grid;
@@ -97,9 +112,9 @@
   <!-- NAVBAR -->
   <header class="navbar">
     <a href="/index.html" class="brand-container">
-      <div class="brand-logo">TU</div>
+      <img src="/images/thapar-logo.jpg" alt="Thapar Institute of Engineering and Technology" class="brand-logo-img">
       <div class="brand-text">
-        <h1>Thapar University Dispensary</h1>
+        <h1>Thapar Institute of Engineering and Technology</h1>
         <p>Campus Health Care & Dispensary Management System</p>
       </div>
     </a>
@@ -122,59 +137,23 @@
         <span style="font-size:1.6rem;">🚑</span>
         <div>
           <strong style="color:#9f1239;">24x7 Campus Emergency & Ambulance Dispatch</strong>
-          <p style="font-size:0.8rem; color:#be123c;">Dispensary Building, Opp. Hostel PG | Ext: 3099 | Ambulance: +91 98150 99999</p>
+          <p style="font-size:0.8rem; color:#be123c;">Dispensary Building, Opp. Hostel PG | Ext: 3099 | Ambulance: XXXXXXXXXX</p>
         </div>
       </div>
       <div>
-        <a href="tel:+919815099999" class="btn btn-sm btn-danger">Call Ambulance Now</a>
+        <a href="tel:XXXXXXXXXX" class="btn btn-sm btn-danger">Call Ambulance (XXXXXXXXXX)</a>
       </div>
     </div>
 
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION (CAMPUS BACKGROUND BANNER) -->
     <div class="hero-banner">
-      <div style="max-width: 720px;">
-        <span class="badge" style="background:rgba(255,255,255,0.2); color:white; margin-bottom:0.75rem;">TIET Patiala · Health Care Unit</span>
-        <h2 style="font-size:2.2rem; font-weight:800; line-height:1.2; margin-bottom:0.75rem;">Centralised University Healthcare & Dispensary Platform</h2>
-        <p style="font-size:0.95rem; opacity:0.9; line-height:1.5; margin-bottom:1.5rem;">
-          Eliminating paper registers through end-to-end automation: role-based logins, student token booking by preferred time or best available slot, live doctor PC consultation, and real-time medicine inventory stock deduction.
-        </p>
-        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-          <a href="/login.html?portal=student" class="btn" style="background:#fbbf24; color:#78350f; font-weight:700;">🎓 Student Portal Sign In</a>
-          <a href="/login.html?portal=doctor" class="btn" style="background:white; color:#8b0000; font-weight:700;">🩺 Doctor PC Consultation</a>
-          <a href="/login.html?mode=register" class="btn" style="background:rgba(255,255,255,0.2); color:white; border:1px solid rgba(255,255,255,0.4); font-weight:700;">✨ Create New ID & Password</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- LIVE METRICS BAR -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-icon" style="background:#fef2f2; color:#8b0000;">👥</div>
-        <div class="stat-info">
-          <div class="stat-value" id="kpi-patients">4</div>
-          <div class="stat-label">Registered Patients</div>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon" style="background:#eff6ff; color:#1d4ed8;">🩺</div>
-        <div class="stat-info">
-          <div class="stat-value" id="kpi-doctors">3</div>
-          <div class="stat-label">On-Duty Doctors</div>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon" style="background:#fffbeb; color:#b45309;">🎫</div>
-        <div class="stat-info">
-          <div class="stat-value" id="kpi-waiting">2</div>
-          <div class="stat-label">Active Queue Tokens</div>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon" style="background:#ecfdf5; color:#047857;">💊</div>
-        <div class="stat-info">
-          <div class="stat-value" id="kpi-medicines">12</div>
-          <div class="stat-label">Medicines Cataloged</div>
-        </div>
+      <div style="max-width: 860px; position: relative; z-index: 2;">
+        <span class="badge" style="background:rgba(255,255,255,0.25); color:white; font-size:0.95rem; padding:0.45rem 0.9rem; margin-bottom:1.25rem; display:inline-block; border-radius:6px; letter-spacing:0.5px; font-weight:600; backdrop-filter:blur(4px);">
+          Thapar Institute of Engineering and Technology · Health Care Unit
+        </span>
+        <h2 style="font-size:3rem; font-weight:800; line-height:1.2; margin-bottom:0; text-shadow:0 2px 6px rgba(0,0,0,0.45);">
+          Dispensary & Health Care Management System
+        </h2>
       </div>
     </div>
 
@@ -290,18 +269,6 @@
 
   <script src="/js/app.js"></script>
   <script>
-    async function loadStats() {
-      try {
-        const stats = await apiCall('/api/dashboard/statistics');
-        document.getElementById('kpi-patients').innerText = stats.totalPatients || 4;
-        document.getElementById('kpi-doctors').innerText = stats.totalDoctors || 3;
-        document.getElementById('kpi-waiting').innerText = stats.waitingTokens || 2;
-        document.getElementById('kpi-medicines').innerText = stats.totalMedicines || 12;
-      } catch (e) {
-        console.log('Using default mock stats');
-      }
-    }
-
     function openLoginModal() {
       document.getElementById('login-modal').classList.add('active');
     }
@@ -331,8 +298,6 @@
         showToast(err.message, 'error');
       }
     }
-
-    loadStats();
   </script>
 </body>
 </html>

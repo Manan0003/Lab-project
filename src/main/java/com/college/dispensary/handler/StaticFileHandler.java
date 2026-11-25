@@ -20,6 +20,7 @@ public class StaticFileHandler implements HttpHandler {
         MIME_TYPES.put("json", "application/json; charset=UTF-8");
         MIME_TYPES.put("svg", "image/svg+xml");
         MIME_TYPES.put("png", "image/png");
+        MIME_TYPES.put("webp", "image/webp");
         MIME_TYPES.put("jpg", "image/jpeg");
         MIME_TYPES.put("jpeg", "image/jpeg");
         MIME_TYPES.put("ico", "image/x-icon");

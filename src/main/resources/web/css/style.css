@@ -85,6 +85,17 @@ body {
   box-shadow: 0 4px 10px rgba(139, 0, 0, 0.25);
 }
 
+.brand-logo-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 2px 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  display: block;
+}
+
 .brand-text h1 {
   font-size: 1.15rem;
   font-weight: 700;
