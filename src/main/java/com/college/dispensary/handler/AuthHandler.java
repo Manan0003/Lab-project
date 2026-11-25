@@ -20,16 +20,24 @@ public class AuthHandler implements HttpHandler {
         String path = exchange.getRequestURI().getPath();
         String method = exchange.getRequestMethod();
 
-        if ("/api/auth/login".equals(path) && "POST".equalsIgnoreCase(method)) {
+        // Normalize trailing slashes
+        if (path.endsWith("/") && path.length() > 1) {
+            path = path.substring(0, path.length() - 1);
+        }
+
+        System.out.println("[AUTH_HANDLER] " + method + " " + path);
+
+        if ((path.endsWith("/login") || "/api/auth/login".equals(path)) && "POST".equalsIgnoreCase(method)) {
             handleLogin(exchange);
-        } else if ("/api/auth/register".equals(path) && "POST".equalsIgnoreCase(method)) {
+        } else if ((path.endsWith("/register") || "/api/auth/register".equals(path) || path.endsWith("/users")) && "POST".equalsIgnoreCase(method)) {
             handleRegister(exchange);
-        } else if ("/api/auth/me".equals(path) && "GET".equalsIgnoreCase(method)) {
+        } else if ((path.endsWith("/me") || "/api/auth/me".equals(path)) && "GET".equalsIgnoreCase(method)) {
             handleMe(exchange);
-        } else if ("/api/auth/logout".equals(path) && "POST".equalsIgnoreCase(method)) {
+        } else if ((path.endsWith("/logout") || "/api/auth/logout".equals(path)) && "POST".equalsIgnoreCase(method)) {
             handleLogout(exchange);
         } else {
-            HttpUtil.sendError(exchange, 404, "Endpoint not found");
+            System.err.println("[AUTH_HANDLER_404] No match for: " + method + " " + path);
+            HttpUtil.sendError(exchange, 404, "Endpoint not found: " + path);
         }
     }
 

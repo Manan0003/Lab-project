@@ -41,6 +41,8 @@ public class Main {
 
             // Register API endpoints
             server.createContext("/api/auth", authHandler);
+            server.createContext("/api/auth/register", authHandler);
+            server.createContext("/api/auth/login", authHandler);
             server.createContext("/api/patients", patientHandler);
             server.createContext("/api/doctors", doctorHandler);
             server.createContext("/api/doctor", doctorHandler);

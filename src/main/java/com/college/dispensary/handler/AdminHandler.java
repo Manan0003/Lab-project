@@ -25,13 +25,17 @@ public class AdminHandler implements HttpHandler {
         String path = exchange.getRequestURI().getPath();
         String method = exchange.getRequestMethod();
 
-        if ("/api/dashboard/statistics".equals(path) && "GET".equalsIgnoreCase(method)) {
+        if (path.endsWith("/") && path.length() > 1) {
+            path = path.substring(0, path.length() - 1);
+        }
+
+        if ((path.endsWith("/statistics") || "/api/dashboard/statistics".equals(path)) && "GET".equalsIgnoreCase(method)) {
             Map<String, Object> stats = adminService.getDashboardStatistics();
             HttpUtil.sendJsonResponse(exchange, 200, stats);
-        } else if ("/api/admin/reset-data".equals(path) && "POST".equalsIgnoreCase(method)) {
+        } else if ((path.endsWith("/reset-data") || "/api/admin/reset-data".equals(path)) && "POST".equalsIgnoreCase(method)) {
             dataStore.resetToFactoryDefaults();
             HttpUtil.sendSuccess(exchange, "All dispensary simulation data has been reset to starting state.", null);
-        } else if ("/api/admin/users".equals(path)) {
+        } else if (path.endsWith("/users") || "/api/admin/users".equals(path)) {
             if ("GET".equalsIgnoreCase(method)) {
                 List<User> users = new ArrayList<>(dataStore.getUsers().values());
                 HttpUtil.sendJsonResponse(exchange, 200, users);
@@ -41,7 +45,7 @@ public class AdminHandler implements HttpHandler {
                 HttpUtil.sendError(exchange, 405, "Method not allowed");
             }
         } else {
-            HttpUtil.sendError(exchange, 404, "Endpoint not found");
+            HttpUtil.sendError(exchange, 404, "Endpoint not found: " + path);
         }
     }
 

@@ -22,7 +22,11 @@ public class PatientHandler implements HttpHandler {
         String path = exchange.getRequestURI().getPath();
         String method = exchange.getRequestMethod();
 
-        if ("/api/patients".equals(path)) {
+        if (path.endsWith("/") && path.length() > 1) {
+            path = path.substring(0, path.length() - 1);
+        }
+
+        if ("/api/patients".equals(path) || path.endsWith("/patients")) {
             if ("GET".equalsIgnoreCase(method)) {
                 Map<String, String> query = HttpUtil.parseQueryParams(exchange);
                 String q = query.get("q");
@@ -50,7 +54,7 @@ public class PatientHandler implements HttpHandler {
                 HttpUtil.sendError(exchange, 405, "Method not allowed");
             }
         } else {
-            HttpUtil.sendError(exchange, 404, "Endpoint not found");
+            HttpUtil.sendError(exchange, 404, "Endpoint not found: " + path);
         }
     }
 
