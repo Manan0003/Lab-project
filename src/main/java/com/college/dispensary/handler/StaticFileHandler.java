@@ -43,22 +43,55 @@ public class StaticFileHandler implements HttpHandler {
             return;
         }
 
+        if (!path.startsWith("/")) {
+            path = "/" + path;
+        }
+
+        byte[] bytes = null;
+        String resolvedName = path;
+
+        // 1. Try loading from filesystem (local dev / Docker)
         File file = new File(baseDir, path);
         if (!file.exists() || file.isDirectory()) {
-            // Check if adding .html helps (e.g. /admin -> /admin.html)
             File htmlFile = new File(baseDir, path + ".html");
             if (htmlFile.exists() && !htmlFile.isDirectory()) {
                 file = htmlFile;
             } else {
-                send404(exchange);
-                return;
+                file = null;
             }
         }
 
-        String ext = getFileExtension(file.getName());
+        if (file != null) {
+            bytes = Files.readAllBytes(file.toPath());
+            resolvedName = file.getName();
+        } else {
+            // 2. Fallback: load from JAR classpath (/web/...) for Maven/Railpack deployments
+            String cpPath = "/web" + path;
+            try (InputStream is = StaticFileHandler.class.getResourceAsStream(cpPath)) {
+                if (is != null) {
+                    bytes = is.readAllBytes();
+                    resolvedName = cpPath;
+                }
+            }
+            if (bytes == null) {
+                String cpHtmlPath = "/web" + path + ".html";
+                try (InputStream is = StaticFileHandler.class.getResourceAsStream(cpHtmlPath)) {
+                    if (is != null) {
+                        bytes = is.readAllBytes();
+                        resolvedName = cpHtmlPath;
+                    }
+                }
+            }
+        }
+
+        if (bytes == null) {
+            send404(exchange);
+            return;
+        }
+
+        String ext = getFileExtension(resolvedName);
         String contentType = MIME_TYPES.getOrDefault(ext.toLowerCase(), "application/octet-stream");
 
-        byte[] bytes = Files.readAllBytes(file.toPath());
         exchange.getResponseHeaders().set("Content-Type", contentType);
         exchange.getResponseHeaders().set("Cache-Control", "no-cache");
         exchange.sendResponseHeaders(200, bytes.length);

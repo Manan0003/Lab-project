@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thapar Dispensary System - Project Presentation</title>
+  <style>
+    :root {
+      --primary: #8b0000;
+      --primary-dark: #660000;
+      --primary-light: #fff5f5;
+      --accent: #2563eb;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0f172a;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* SLIDE STAGE */
+    .presentation-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: calc(100vh - 70px);
+      background: var(--bg);
+      padding: 3rem 4.5rem;
+      overflow-y: auto;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TOP HEADER ON SLIDES */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .slide-title-group h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .slide-title-group p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .slide-logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .slide-logo-badge span {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.85rem;
+    }
+
+    /* CONTENT LAYOUTS */
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .card ul {
+      list-style-type: disc;
+      padding-left: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .card li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* TITLE SLIDE */
+    .title-slide {
+      background: linear-gradient(135deg, #42080e 0%, #700a14 50%, #1e293b 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    .title-slide .badge {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      color: white;
+      padding: 0.45rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.5rem;
+    }
+
+    .title-slide h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      max-width: 950px;
+    }
+
+    .title-slide p.subtitle {
+      font-size: 1.3rem;
+      color: #f1f5f9;
+      opacity: 0.95;
+      max-width: 800px;
+      margin-bottom: 2.5rem;
+    }
+
+    .team-meta {
+      display: flex;
+      gap: 3rem;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 1.2rem 2.5rem;
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .team-meta div h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+    }
+
+    .team-meta div p {
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    /* STEP FLOW CARDS */
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .step-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .step-card .step-num {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .step-card h4 {
+      font-size: 1rem;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* TABLES */
+    .slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .slide-table th {
+      background: #f1f5f9;
+      color: #334155;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .slide-table td {
+      padding: 0.8rem 1rem;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--border);
+      color: #334155;
+    }
+
+    .badge-pass {
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      display: inline-block;
+    }
+
+    /* BOTTOM CONTROLLER */
+    .controls-bar {
+      height: 70px;
+      background: #0f172a;
+      border-top: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+      color: white;
+    }
+
+    .controls-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .slide-counter {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #94a3b8;
+    }
+
+    .btn-nav {
+      background: #1e293b;
+      color: white;
+      border: 1px solid #475569;
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .keyboard-hint {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="presentation-container">
+
+    <!-- SLIDE 1: TITLE -->
+    <div class="slide title-slide active" id="slide-1">
+      <span class="badge">UCS553: Enterprise Web Application · Mini Project</span>
+      <h1>Campus Dispensary & Healthcare Management System</h1>
+      <p class="subtitle">An Integrated Digital Health Platform with Slot-Based Queuing & Electronic Medical Records</p>
+      
+      <div class="team-meta">
+        <div>
+          <h4>Under the Guidance of</h4>
+          <p>Dr. ABC, XYZ (Assistant Professor)</p>
+          <small style="color:#94a3b8;">Computer Science & Engineering</small>
+        </div>
+        <div>
+          <h4>Institution</h4>
+          <p>Thapar Institute of Engineering & Technology</p>
+          <small style="color:#94a3b8;">Patiala, Punjab · November 2026</small>
+        </div>
+        <div>
+          <h4>Team Members</h4>
+          <p>Student 1, Student 2, Student 3</p>
+          <small style="color:#94a3b8;">Bachelor of Engineering (COE)</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: PROBLEM STATEMENT -->
+    <div class="slide" id="slide-2">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <h2>Problem Statement</h2>
+          <p>Challenges with the traditional, paper-based college dispensary</p>
+        </div>
+        <div class="slide-logo-badge">
+          <span>TIET Patiala</span>
+        </div>
+      </div>
+
+      <div class="slide-content">
+        <div class="three-col">
+          <div class="card" style="border-top: 4px solid var(--danger);">
+            <h3>⏱️ Chaotic Waiting Lines</h3>
+            <p>Students must physically stand at the counter for tokens. When doctors are busy, students wait without knowing their turn, missing scheduled university classes.</p>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--warning);">
+            <h3>📄 Lost & Misread Paper Slips</h3>
+            <p>Prescriptions written on small paper slips get easily lost by students or misread at the pharmacy desk due to handwritten abbreviations.</p>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--danger);">
+            <h3>⚠️ Drug Allergy Blindspots</h3>
+            <p>Doctors have no immediate digital access to past medical history or critical drug allergies, creating avoidable risks during urgent consultations.</p>
+          </div>
+          <div class="card" style="border-top: 4px solid #6366f1;">
+            <h3>💊 Inventory Disconnect</h3>
+            <p>Medicine stocks are recorded in physical ledgers. Stockouts of common fever medicines or expired batches are only discovered at the counter.</p>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--primary);">
+            <h3>📊 Zero Health Insights</h3>
+            <p>Dispensary administrators have no real-time charts on daily footfall, common seasonal sicknesses, or departmental outbreak patterns.</p>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--success);">
+            <h3>🎯 The Solution Needed</h3>
+            <p>A unified, responsive web platform connecting Students, Reception, Doctors, and Pharmacy with smart time-slot scheduling and live record sync.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: SYSTEM ARCHITECTURE -->
+    <div class="slide" id="slide-3">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <h2>System Architecture</h2>
+          <p>Three-tier enterprise architecture built on Java 25 & modern web standards</p>
+        </div>
+        <div class="slide-logo-badge">
+          <span>TIET Patiala</span>
+        </div>
+      </div>
+
+      <div class="slide-content">
+        <div class="three-col">
+          <div class="card" style="background:#f0fdf4; border-color:#bbf7d0;">
+            <h3 style="color:#166534;">1. Client Presentation Tier</h3>
+            <ul>
+              <li><strong>HTML5 & CSS3:</strong> Mobile-responsive responsive UI branded with official TIET crimson visuals.</li>
+              <li><strong>Vanilla ES6+ JavaScript:</strong> Dynamic DOM rendering, asynchronous <code>fetch()</code> API requests.</li>
+              <li><strong>Zero Heavy Frameworks:</strong> Extremely fast initial load without large bundle downloads.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="background:#eff6ff; border-color:#bfdbfe;">
+            <h3 style="color:#1e40af;">2. Application Service Tier</h3>
+            <ul>
+              <li><strong>Built-in Java HttpServer:</strong> Lightweight, containerless HTTP engine on port 8080.</li>
+              <li><strong>REST API Dispatchers:</strong> Handlers for Auth, Tokens, Appointments, Clinical Records, and Inventory.</li>
+              <li><strong>Business Services:</strong> Slot calculation engine, allergy safety verification, stock deduction logic.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="background:#fdf4ff; border-color:#f5d0fe;">
+            <h3 style="color:#86198f;">3. Persistence & Data Tier</h3>
+            <ul>
+              <li><strong>In-Memory Cache:</strong> <code>ConcurrentHashMap</code> for high-concurrency instant reads.</li>
+              <li><strong>JSON File Engine:</strong> Synchronous disk writes to <code>data/*.json</code> on every change.</li>
+              <li><strong>Automatic Rehydration:</strong> Complete state recovery during server restarts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: END-TO-END PATIENT WORKFLOW -->
+    <div class="slide" id="slide-4">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <h2>Complete Patient Workflow</h2>
+          <p>Step-by-step lifecycle from student symptom booking to pharmacy dispensing</p>
+        </div>
+        <div class="slide-logo-badge">
+          <span>TIET Patiala</span>
+        </div>
+      </div>
+
+      <div class="slide-content">
+        <div class="workflow-steps">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Slot Booking</h4>
+            <p>Student picks a preferred time slot online, or a walk-in student receives the earliest open 15-minute slot automatically.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Front Desk Check-in</h4>
+            <p>Student arrives at dispensary. Receptionist verifies identity and clicks <em>Approve Arrival</em> on the 3-column desk.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Doctor Consultation</h4>
+            <p>Doctor calls student into chamber. Screen displays student vitals, chronic issues, and flashing <strong>Allergy Warnings</strong>.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h4>Digital Prescription</h4>
+            <p>Doctor prescribes medicine dosages and instructions. Instantly transmitted to Pharmacy PC over internal network.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">5</div>
+            <h4>Stock Auto-Deduction</h4>
+            <p>Pharmacist dispenses medicines. System automatically updates inventory balance in real time.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem; background:#fff7ed; border-color:#fed7aa;">
+          <h4 style="color:#9a3412; margin-bottom:0.3rem;">💡 Key Innovation: Receptionist 3-Column Desk</h4>
+          <p style="font-size:0.9rem; color:#7c2d12;">Separates operations into: <strong>1. Today's Schedule</strong> (upcoming appointments) $\rightarrow$ <strong>2. Approval on Arrival</strong> (waiting lobby) $\rightarrow$ <strong>3. Today's Completed</strong> (finished consultations). Eliminates desk clutter.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: SMART QUEUE ALGORITHM -->
+    <div class="slide" id="slide-5">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <h2>Smart Slot Queue Algorithm</h2>
+          <p>Why we replaced traditional integer tokens with 15-minute slot blocks</p>
+        </div>
+        <div class="slide-logo-badge">
+          <span>TIET Patiala</span>
+        </div>
+      </div>
+
+      <div class="slide-content">
+        <div class="two-col">
+          <div class="card">
+            <h3>❌ The Problem with Pure Token Numbers</h3>
+            <ul>
+              <li>Token #10 arriving at 9:00 AM doesn't help if their lecture ends at 10:30 AM.</li>
+              <li>A high token number causes students to crowd the lobby because they don't know the exact waiting time.</li>
+              <li>Emergency patients (severe asthma/sprain) get stuck behind minor complaints.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>✅ Our Intelligent Slot Engine</h3>
+            <ul>
+              <li><strong>15-Minute Windows:</strong> Operating hours partitioned into slots (09:00-09:15, 09:15-09:30, etc.).</li>
+              <li><strong>Dynamic Walk-in Placement:</strong> Algorithm calculates the next available block with doctor capacity (&lt; 2 patients/slot).</li>
+              <li><strong>Priority Sorting:</strong> Sorts by <em>Triage Priority (Emergency &gt; Urgent &gt; Normal)</em> first, then by <em>Slot Start Time</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: ROLE-BASED PORTALS -->
+    <div class="slide" id="slide-6">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <h2>5 Specialized Role Portals</h2>
+          <p>Tailored user interfaces designed specifically for campus clinical roles</p>
+        </div>
+        <div class="slide-logo-badge">
+          <span>TIET Patiala</span>
+        </div>
+      </div>
+
+      <div class="slide-content">
+        <div class="three-col">
+          <div class="card">
+            <h3>🎓 Student Portal</h3>
+            <p>Book appointments, view assigned 15-min slot, monitor live doctor wait time, view past digital prescriptions.</p>
+          </div>
+          <div class="card">
+            <h3>🩺 Doctor Chamber</h3>
+            <p>Real-time queue board, patient vitals history, bold drug allergy alerts, and digital prescription builder.</p>
+          </div>
+          <div class="card">
+            <h3>📋 Reception Desk</h3>
+            <p>3-column workflow (Schedule, Arrival Approval, Completed), walk-in slot assignment, master directory.</p>
+          </div>
+          <div class="card">
+            <h3>💊 Pharmacy Desk</h3>
+            <p>Batch tracking, low-inventory notifications, and 1-click dispensing with instant stock deduction.</p>
+          </div>
+          <div class="card">
+            <h3>🛡️ Admin Dashboard</h3>
+            <p>Overall campus footfall trends, top diagnosed conditions, on-duty doctor rosters, and system audit logs.</p>
+          </div>
+          <div class="card">
+            <h3>🔑 Custom ID & PW</h3>
+            <p>Students and staff can register with their university roll numbers and login credentials on the fly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: TIMELINE (ACTUAL) -->
+    <div class="slide" id="slide-7">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <h2>Actual Development Timeline</h2>
+          <p>8-Week iterative development, testing, and deployment lifecycle</p>
+        </div>
+        <div class="slide-logo-badge">
+          <span>TIET Patiala</span>
+        </div>
+      </div>
+
+      <div class="slide-content">
+        <table class="slide-table">
+          <thead>
+            <tr>
+              <th style="width: 15%;">Phase / Week</th>
+              <th style="width: 35%;">Major Milestone Accomplished</th>
+              <th style="width: 35%;">Deliverables & Implementation</th>
+              <th style="width: 15%;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Week 1 - 2</strong></td>
+              <td>Requirements Gathering & Architectural Design</td>
+              <td>Interviewed campus dispensary staff; defined 3-tier architecture, UML diagrams, and entity schemas.</td>
+              <td><span class="badge-pass">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Week 3 - 4</strong></td>
+              <td>Backend Foundation & DataStore Engine</td>
+              <td>Java 25 built-in HttpServer, REST API routes, and thread-safe JSON persistence layer.</td>
+              <td><span class="badge-pass">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Week 5</strong></td>
+              <td>Smart Slot Queue & Triage Logic</td>
+              <td>15-minute slot generator, <code>calculateBestAvailableSlot()</code>, and chronological comparator.</td>
+              <td><span class="badge-pass">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Week 6</strong></td>
+              <td>Frontend Portals & 3-Column Reception</td>
+              <td>Built responsive Student, Doctor, 3-column Receptionist, Pharmacy, and Admin portals.</td>
+              <td><span class="badge-pass">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Week 7</strong></td>
+              <td>Clinical Workflow & Inventory Sync</td>
+              <td>Drug allergy warnings, e-prescriptions, and 1-click pharmacy stock auto-deduction.</td>
+              <td><span class="badge-pass">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Week 8</strong></td>
+              <td>UI Polish, Lab Testing & Report</td>
+              <td>Thapar Institute branding, relative asset paths, test case runs, and project documentation.</td>
+              <td><span class="badge-pass">Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: CHALLENGES FACED & SOLUTIONS -->
+    <div class="slide" id="slide-8">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <h2>Challenges Faced & Engineering Solutions</h2>
+          <p>Real problems encountered during implementation and how we resolved them</p>
+        </div>
+        <div class="slide-logo-badge">
+          <span>TIET Patiala</span>
+        </div>
+      </div>
+
+      <div class="slide-content">
+        <div class="two-col">
+          <div class="card">
+            <h3>⚡ Challenge 1: Queue Sorting Conflict</h3>
+            <p><strong>Problem:</strong> Standard queue sorting by token creation timestamp broke the schedule when students pre-booked future slots.</p>
+            <p><strong>Solution:</strong> Developed <code>compareTokensBySlotAndTime()</code> that prioritizes triage severity, followed by slot start time chronology.</p>
+          </div>
+
+          <div class="card">
+            <h3>⚡ Challenge 2: Asset Loading on Local Disks</h3>
+            <p><strong>Problem:</strong> Absolute URLs (<code>/css/style.css</code>) worked on web servers but broke when inspecting HTML directly from disk or VS Code.</p>
+            <p><strong>Solution:</strong> Converted all asset links to relative paths and added a root redirector <code>index.html</code>.</p>
+          </div>
+
+          <div class="card">
+            <h3>⚡ Challenge 3: Concurrent State Hazards</h3>
+            <p><strong>Problem:</strong> Simultaneous walk-in requests risked allocating more than 2 patients into the same 15-minute slot window.</p>
+            <p><strong>Solution:</strong> Enforced atomic synchronized methods in <code>TokenService</code> and thread-safe <code>ConcurrentHashMap</code> data storage.</p>
+          </div>
+
+          <div class="card">
+            <h3>⚡ Challenge 4: Clean Simulation Slate</h3>
+            <p><strong>Problem:</strong> Dummy test data cluttered evaluation runs, preventing live creation of new student roll numbers.</p>
+            <p><strong>Solution:</strong> Sanitized <code>DataStore.seedInitialData()</code> to keep core doctors on duty while leaving zero dummy tokens.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: TEST CASES & RESULTS -->
+    <div class="slide" id="slide-9">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <h2>Test Cases & Verification Results</h2>
+          <p>System testing across authentication, queuing, clinical safety, and inventory</p>
+        </div>
+        <div class="slide-logo-badge">
+          <span>TIET Patiala</span>
+        </div>
+      </div>
+
+      <div class="slide-content">
+        <table class="slide-table">
+          <thead>
+            <tr>
+              <th>Test ID</th>
+              <th>Scenario</th>
+              <th>Test Input</th>
+              <th>Expected Output</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TC-01</strong></td>
+              <td>User Registration</td>
+              <td>Roll: <code>102103999</code>, Role: <code>STUDENT</code>, Pass: <code>pass123</code></td>
+              <td>User created, session token issued, redirected to Student Portal</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>TC-02</strong></td>
+              <td>Walk-in Slot Assignment</td>
+              <td>Request walk-in token at 10:02 AM</td>
+              <td>Calculates and assigns next 15-min slot: <code>10:15 AM - 10:30 AM</code></td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>TC-03</strong></td>
+              <td>Reception Check-In</td>
+              <td>Click "Approve Arrival" on receptionist desk</td>
+              <td>Token status moves from <code>WAITING_ARRIVAL</code> to <code>IN_QUEUE</code></td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>TC-04</strong></td>
+              <td>Allergy Alert Warning</td>
+              <td>Student with Penicillin allergy called by Doctor</td>
+              <td>Prominent red alert banner displayed on Doctor PC</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>TC-05</strong></td>
+              <td>Real-Time Dispensing</td>
+              <td>Pharmacist clicks "Dispense" for 10 tablets</td>
+              <td>Medicine stock decrements immediately (e.g. 200 $\rightarrow$ 190)</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>TC-06</strong></td>
+              <td>Emergency Triage Override</td>
+              <td>Token marked with Priority: <code>EMERGENCY</code></td>
+              <td>Token jumps to #1 in Doctor's queue regardless of arrival time</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: TECH STACK & HIGHLIGHTS -->
+    <div class="slide" id="slide-10">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <h2>Technology Stack & Key Highlights</h2>
+          <p>Pragmatic engineering choices for performance and simplicity</p>
+        </div>
+        <div class="slide-logo-badge">
+          <span>TIET Patiala</span>
+        </div>
+      </div>
+
+      <div class="slide-content">
+        <div class="three-col">
+          <div class="card">
+            <h3>☕ Core Backend</h3>
+            <ul>
+              <li><strong>Java 25 (LTS):</strong> High-performance modern Java features.</li>
+              <li><strong>Built-in HttpServer:</strong> Zero container dependency (no Tomcat / WildFly needed).</li>
+              <li><strong>Modular Handlers:</strong> Clear separation between routes, services, and repositories.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🌐 Frontend Standards</h3>
+            <ul>
+              <li><strong>HTML5 Semantic Elements:</strong> Accessible, clean structure.</li>
+              <li><strong>CSS Grid & Flexbox:</strong> 100% responsive across mobile and lab PCs.</li>
+              <li><strong>Vanilla JavaScript (ES6+):</strong> Async/await, modular functions, zero bloated packages.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>💾 Storage & Portability</h3>
+            <ul>
+              <li><strong>JSON File Storage:</strong> No external database setup required for evaluation.</li>
+              <li><strong>1-Click Scripts:</strong> <code>./compile.sh</code> and <code>./run.sh</code> compile and launch in seconds.</li>
+              <li><strong>Self-Contained:</strong> Runs completely offline on local campus networks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 11: FUTURE ROADMAP -->
+    <div class="slide" id="slide-11">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <h2>Future Enhancements</h2>
+          <p>Potential extensions for full-scale campus deployment</p>
+        </div>
+        <div class="slide-logo-badge">
+          <span>TIET Patiala</span>
+        </div>
+      </div>
+
+      <div class="slide-content">
+        <div class="two-col">
+          <div class="card">
+            <h3>📱 SMS & WhatsApp Turn Alerts</h3>
+            <p>Integrate SMS gateways to ping students 10 minutes before their scheduled slot so they only leave the hostel when the doctor is ready.</p>
+          </div>
+
+          <div class="card">
+            <h3>🔗 Thapar Webkiosk & LMS SSO</h3>
+            <p>Connect with university LDAP / Single Sign-On so students and faculty log in with their official university email credentials.</p>
+          </div>
+
+          <div class="card">
+            <h3>📹 Hostel Tele-Consultation</h3>
+            <p>Enable secure WebRTC video calls for sick students quarantined in hostel rooms during contagious illness outbreaks.</p>
+          </div>
+
+          <div class="card">
+            <h3>🤖 Auto-Reorder Procurement</h3>
+            <p>Trigger automated medicine purchase orders when stock counts fall below safety thresholds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 12: CONCLUSION & DEMO -->
+    <div class="slide title-slide" id="slide-12">
+      <span class="badge" style="background: rgba(34, 197, 94, 0.25); border: 1px solid #22c55e;">System Live & Fully Functional</span>
+      <h1 style="font-size: 2.8rem;">Ready for Live Demonstration</h1>
+      <p class="subtitle" style="margin-bottom: 2rem;">Thapar Institute of Engineering & Technology · Dispensary Management System</p>
+      
+      <div style="background: rgba(255, 255, 255, 0.1); padding: 1.25rem 2.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255, 255, 255, 0.2);">
+        <p style="font-size: 1.15rem; font-weight: 700; color: #f8fafc;">Live Server: <span style="color: #67e8f9;">http://localhost:8080</span></p>
+        <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 0.3rem;">Active Portals: Student · Doctor · Receptionist (3-Column) · Pharmacy · Admin</p>
+      </div>
+
+      <p style="font-size: 1.3rem; font-weight: 700;">Thank You! Any Questions?</p>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM CONTROLLER BAR -->
+  <div class="controls-bar">
+    <div class="controls-left">
+      <button class="btn-nav" id="btn-prev" onclick="prevSlide()">◀ Previous</button>
+      <button class="btn-nav" id="btn-next" onclick="nextSlide()">Next ▶</button>
+      <span class="slide-counter" id="slide-indicator">Slide 1 / 12</span>
+    </div>
+    <div>
+      <span class="keyboard-hint">Use ⬅️ / ➡️ Arrow Keys or Spacebar to navigate · Press F11 for Fullscreen</span>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 12;
+
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > totalSlides) n = totalSlides;
+      currentSlide = n;
+
+      for (let i = 1; i <= totalSlides; i++) {
+        const slide = document.getElementById(`slide-${i}`);
+        if (slide) slide.classList.remove('active');
+      }
+
+      const activeSlide = document.getElementById(`slide-${currentSlide}`);
+      if (activeSlide) activeSlide.classList.add('active');
+
+      document.getElementById('slide-indicator').innerText = `Slide ${currentSlide} / ${totalSlides}`;
+      document.getElementById('btn-prev').disabled = (currentSlide === 1);
+      document.getElementById('btn-next').disabled = (currentSlide === totalSlides);
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) showSlide(currentSlide - 1);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    showSlide(1);
+  </script>
+</body>
+</html>
