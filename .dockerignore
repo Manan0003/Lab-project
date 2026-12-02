@@ -1,0 +1,14 @@
+.git
+.gitignore
+bin/
+target/
+*.zip
+src/main/resources/web/*.zip
+*.class
+*.log
+.DS_Store
+.idea/
+.vscode/
+Dispensary_Project_Report.md
+Dispensary_Presentation.html
+Dispensary_Presentation.md

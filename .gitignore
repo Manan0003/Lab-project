@@ -1,7 +1,9 @@
 bin/
+target/
 *.class
-.DS_Store
 *.log
+*.zip
+.DS_Store
 .idea/
 *.iml
 .vscode/

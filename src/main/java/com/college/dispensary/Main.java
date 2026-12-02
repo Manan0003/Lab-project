@@ -13,6 +13,12 @@ import java.util.concurrent.Executors;
 public class Main {
     public static void main(String[] args) {
         int port = AppConfig.DEFAULT_PORT;
+        String envPort = System.getenv("PORT");
+        if (envPort != null && !envPort.isBlank()) {
+            try {
+                port = Integer.parseInt(envPort.trim());
+            } catch (NumberFormatException ignored) {}
+        }
         if (args.length > 0) {
             try {
                 port = Integer.parseInt(args[0]);
@@ -55,6 +61,16 @@ public class Main {
             server.createContext("/api/dispensing", inventoryHandler);
             server.createContext("/api/dashboard", adminHandler);
             server.createContext("/api/admin", adminHandler);
+
+            // Health check endpoint for cloud hosting platforms
+            server.createContext("/health", exchange -> {
+                byte[] body = "{\"status\":\"ok\"}".getBytes();
+                exchange.getResponseHeaders().set("Content-Type", "application/json");
+                exchange.sendResponseHeaders(200, body.length);
+                try (var os = exchange.getResponseBody()) {
+                    os.write(body);
+                }
+            });
 
             // Root context for Static UI assets
             server.createContext("/", staticHandler);
